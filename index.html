@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      main {
+        background-image: url(guessmynumber.jpg);
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 80px;
+        position: relative;
+      }
+      .mainTop {
+        background-color: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* align-self: first baseline; */
+        justify-self: flex-start;
+        img {
+          height: 300px;
+          position: fixed;
+          top: 20px;
+          left: 200px;
+        }
+      }
+      .typing {
+        font-size: 66px;
+        font-weight: 100;
+        line-height: 56px;
+        font-family: "Chakra Petch", sans-serif;
+        color: rgb(47, 170, 237);
+        /* align-self: flex-start; */
+        /* margin-top: 30px; */
+
+        width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        /* border-right: 3px solid black; */
+        animation-name: move;
+        animation-delay: 0;
+        animation-duration: 5s;
+        animation-iteration-count: infinite;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: forwards;
+
+        /* text-shadow:
+            5px 7px 0 #000,
+            4px 4px 0 #000; */
+      }
+
+      @keyframes move {
+        0% {
+          width: 0;
+        }
+        50% {
+          width: 100%;
+        }
+        100% {
+          width: 0;
+        }
+      }
+
+      .mainMidddle {
+        /* background-color: aliceblue; */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        input {
+          width: 300px;
+          height: 8vh;
+          background-color: transparent;
+          border: 2px solid rgb(47, 170, 237);
+          border-radius: 100px;
+          outline: none;
+          padding: 2px 30px;
+          color: whitesmoke;
+          font-size: 30px;
+          font-weight: 500;
+          font-family: "Chakra Petch", sans-serif;
+        }
+
+        input::placeholder {
+          font-size: 14px;
+          color: rgb(47, 170, 237);
+          /* padding: 10px 0px; */
+        }
+        button {
+          width: 20%;
+          height: 7vh;
+          border-radius: 100px;
+          background-color: whitesmoke;
+          border: none;
+          color: rgb(47, 170, 237);
+          font-family: "Chakra Petch", sans-serif;
+        }
+      }
+      .mainBottom {
+        height: 30vh;
+        width: 40%;
+        background-color: rgb(47, 170, 237);
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 800;
+        font-family: "Chakra Petch", sans-serif;
+        color: whitesmoke;
+        position: relative;
+        text-align: center;
+
+        img {
+          height: 200px;
+          position: absolute;
+          top: -20px;
+          right: -190px;
+          display: none;
+        }
+      }
+      #score {
+        background-color: red;
+        align-self: last baseline;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main">
+      <div class="mainTop">
+        <img src="image-removebg-preview (2).png" alt="" />
+
+        <h1 class="typing">GUESS THE NUMBER</h1>
+      </div>
+      <div class="mainMidddle">
+        <input type="text" placeholder="Pick a number" id="myNumber" />
+        <button onclick="guess()" id="guesss">Guess</button>
+      </div>
+
+      <div class="mainBottom" id="myGuess">
+        <div id="score"></div>
+      </div>
+    </main>
+  </body>
+</html>
+<script>
+  let myNumber = document.getElementById("myNumber");
+  let myGuess = document.getElementById("myGuess");
+  let guesss = document.getElementById("guesss");
+  let main = document.getElementById("main");
+  let welldone = document.getElementById("welldone");
+  let score = document.getElementById("score");
+  let count = 0;
+
+  // score.innerHTML = `Count: ${count}`;
+
+  function guess(params) {
+    let randNumber = Math.floor(Math.random() * 10) + 1;
+    guesss.style.transform = "scale(1.1)";
+    count++;
+
+    if (myNumber.value == randNumber) {
+      myGuess.innerHTML = `Yay Great Job!, ${randNumber} is a correct guess🥳🥳`;
+      score.innerHTML = count;
+      myGuess.style.backgroundColor = "rgb(250,194,35)";
+    } else if (myNumber.value >= 11) {
+      myGuess.innerHTML = `${myNumber.value} is too high, choose a Number between 1 to 10`;
+      myGuess.style.backgroundColor = "rgb(47, 170, 237)";
+    } else if (myNumber.value === "") {
+      myGuess.innerHTML = `Please input a Number`;
+    } else {
+      myGuess.innerHTML = ` opps! try again`;
+      myGuess.style.backgroundColor = "rgb(47, 170, 237)";
+    }
+  }
+
+  console.log(randNumber);
+</script>
